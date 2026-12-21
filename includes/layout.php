@@ -30,6 +30,7 @@ function page_start($title){
     if($msg=flash())echo '<div class="alert alert-success">'.h($msg).'</div>';
 }
 function page_end(){
+    unset($_SESSION["fields"]);
     if(!current_user())echo '</div></section>';
     echo '</main><footer class="text-center small py-3">UEFBMS · All times in Pakistan Standard Time (UTC+5)</footer></body></html>';
 }
@@ -52,7 +53,7 @@ function field($key,$label,$type='text',$default='',$choices=[],$required=true,$
             'password'=>' maxlength="72"','email'=>' maxlength="180"',default=>' maxlength="150"'};
         echo '<input class="form-control" type="'.$type.'"'.$attrs.' value="'.h($v).'">';
     }
-    echo '<div class="invalid-feedback">'.h($_SESSION['fields'][$key]??'').'</div></div>';
+    echo '<div class="invalid-feedback d-block">'.h($_SESSION['fields'][$key]??'').'</div></div>';
 }
 function badge($label){
     $color=match($label){'Active','Approved'=>'green','Rejected','Cancelled','Inactive'=>'red','Awaiting Facility Approval'=>'blue',default=>'gold'};
@@ -85,4 +86,7 @@ function filters($statuses=LABELS){
         echo '</select></label>';
     }
     echo '<button class="btn btn-primary">Filter</button><a href="?">Clear</a></form>';
+}
+function booking_inputs($b){
+    echo '<input type="hidden" name="booking_id" value="'.(int)$b['booking_id'].'"><input type="hidden" name="revision" value="'.(int)$b['revision'].'">';
 }
