@@ -28,3 +28,10 @@ PASS 9-10 vs 10-11
 ## Login and branding update
 
 All five roles passed manual sign-in. Verified blank fields on failed login, password masking and visibility, no seeded credentials in login HTML or JavaScript, and HTTP 403 for README, SQL and internal files. The supplied crest loaded on desktop and mobile.
+
+## Final release checks
+
+- Restored database/export.sql to an isolated database and repeated HTTP validation, role, approval, concurrency, user and facility management checks. All passed. Four transactional overlap cases passed.
+- Imported database/demo.sql twice on a separate fresh schema. Both runs produced 16 bookings and 47 history entries. The live practice database retained its three prior bookings and had 19 total with zero overlapping active reservations.
+- Verified compact styling, desktop and mobile navigation, printed reports and the five role-specific booking totals. Checked horizontal overflow at 320, 375, 768, 932, 1024, 1110 and 1280 pixels.
+- Windows XAMPP execution, collaborator access and individual team explanations were not verified.

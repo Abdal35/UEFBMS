@@ -13,6 +13,19 @@ University Event & Facility Booking Management System • independent practice e
 4. Check config/db.php. Defaults are 127.0.0.1, port 3306, root and an empty password. Set DB_PORT, DB_USER and DB_PASSWORD in the Apache environment or change the local defaults. UE_DB overrides the database name for isolated tests. Restart Apache after changing environment settings. PHP uses Asia/Karachi and the database session uses +05:00.
 5. Open http://localhost/uefbms/ and sign in by email. No package manager, framework or internet access is required. Enter your email and password manually. The server determines the role after authentication. The eye control toggles password visibility. Keep Apache access restrictions enabled so the README and database files stay private. Keep demo credentials on a private system and change them before using real data.
 
+## Optional demo bookings
+
+After installing either schema.sql or export.sql, import database/demo.sql once through phpMyAdmin or run from the project directory in PowerShell:
+
+    & "C:\xampp\mysql\bin\mysql.exe" -u root -e "source database/demo.sql"
+
+The script uses the standard university_event_booking database. On a fresh install it adds 16 bookings and 47 history entries. It skips existing DEMO references and unavailable slots. Repeating the import preserves edits and does not move existing dates. The live preview also retains its three earlier bookings.
+
+- DEMO-001 is ready for coordinator review. DEMO-002 is under review. DEMO-003 awaits the Facility Manager.
+- DEMO-006 and DEMO-007 use adjacent times in Computer Lab 2 four days after import.
+- DEMO-011 and DEMO-012 show rejection reasons at different stages. DEMO-013 and DEMO-016 show cancellations.
+- DEMO-014 and DEMO-015 are past approved events. They count in reports but stay out of upcoming events.
+
 ## Demo logins
 
 Password for all five accounts is **Demo@1234**.
@@ -56,7 +69,7 @@ To use the supplied bundle in PowerShell from C:\xampp\htdocs with no existing u
     cd uefbms
     git branch -a
 
-The bundle includes main, develop, be/auth, fe/layout, be/booking, fe/request-pages, be/approval, fe/queues-calendar, be/integration and fix/qa. Use main for the runnable version. The ZIP is a source snapshot without Git metadata. No GitHub URL or collaborator access is claimed.
+The bundle includes main, develop, be/auth, fe/layout, be/booking, fe/request-pages, be/approval, fe/queues-calendar, be/integration and fix/qa. Use main for the runnable version. The ZIP is a source snapshot without Git metadata. The private GitHub repository is https://github.com/Abdal35/UEFBMS. Collaborator access must be verified by the team.
 
 | Person named in the task sheet | Planned responsibility |
 |---|---|

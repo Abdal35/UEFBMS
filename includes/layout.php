@@ -31,7 +31,7 @@ function page_start($title){
     $u=current_user();
     ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="<?=$mark?>"><title><?=h($title)?> | UEFBMS</title><link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="assets/style.css?v=side2"><script defer src="assets/app.js?v=side2"></script></head><body class="<?=$u?'workspace':'visitor'?>">
+<link rel="icon" href="<?=$mark?>"><title><?=h($title)?> | UEFBMS</title><link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="assets/style.css?v=compact1"><script defer src="assets/app.js?v=compact1"></script></head><body class="<?=$u?'workspace':'visitor'?>">
 <?php if($u):
     $sections=['Workspace'=>['dashboard'=>'Dashboard','availability'=>'Availability','calendar'=>'Calendar']];
     if(owner_role())$sections['Workspace']['request-form']='New request';
