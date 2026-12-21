@@ -101,3 +101,45 @@ function required_fields($keys){
     }
     return $data;
 }
+function get_status_counts(){
+    $counts=array_fill_keys([...LABELS,'Upcoming'],0);
+    foreach(get_bookings() as $b){
+        $counts[$b['status_label']]++;
+        if(upcoming($b))$counts['Upcoming']++;
+    }
+    return $counts;
+}
+function upcoming($b){
+    return $b['final_status']==='Approved' && $b['event_date'].' '.$b['start_time']>=date('Y-m-d H:i:s');
+}
+function mark_under_review($id){
+    require_role(['Coordinator']);
+    db()->beginTransaction();
+    $b=get_booking($id,true);
+    if($b['status_label']==='Submitted'){
+        sql("UPDATE bookings SET coordinator_status='Under Review',revision=revision+1 WHERE booking_id=?",[$id]);
+        record_change($id,'Open for review','Submitted','Under Review');
+    }
+    db()->commit();
+}
+function decide($coordinator){
+    require_role([$coordinator?'Coordinator':'Facility Manager']);
+    $id=(int)input('booking_id');
+    action('request.php?id='.$id,function()use($id,$coordinator){
+        $b=pending_booking($id);
+        allowed($b['status_label']===($coordinator?'Under Review':'Awaiting Facility Approval'));
+        $note=input('note');
+        $decision=input('decision');
+        if(!in_array($decision,['approve','reject']))invalid('Choose a decision.');
+        if(strlen($note)>6000)invalid('Shorten the note.','note');
+        if($decision==='reject'&&!preg_match('/\S/u',$note))invalid('A rejection reason is required.','note');
+        if($decision==='approve')check_reservation($b,$id);
+        $column=$coordinator?'coordinator_status':'facility_status';
+        $b[$column]=$decision==='approve'?'Approved':'Rejected';
+        $b['final_status']=$coordinator && $decision==='approve'?'Pending':$b[$column];
+        sql("UPDATE bookings SET $column=?,final_status=?,revision=revision+1 WHERE booking_id=?",[$b[$column],$b['final_status'],$id]);
+        record_change($id,ucfirst($decision),$b['status_label'],status_label($b),$note);
+        flash('Decision saved.');
+        return 'request.php?id='.$id;
+    });
+}
