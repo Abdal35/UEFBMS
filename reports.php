@@ -1,5 +1,5 @@
 <?php require 'includes/app.php';
-require_role(ROLES);
+require_role(['Admin']);
 $filters=list_filters();
 $rows=get_bookings($filters);
 $counts=array_fill_keys(['Pending','Approved','Rejected','Cancelled'],0);

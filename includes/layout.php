@@ -38,10 +38,10 @@ function page_start($title){
     $tools=match($u['role']){
         'Coordinator'=>['coordinator-queue'=>'Review queue'],
         'Facility Manager'=>['manager-queue'=>'Facility queue'],
-        'Admin'=>['admin-facilities'=>'Facilities','admin-users'=>'Users'],
+        'Admin'=>['admin-facilities'=>'Facilities','admin-users'=>'Users','reports'=>'Reports'],
         default=>[]
     };
-    $sections['Management']=$tools+['reports'=>'Reports'];
+    if($tools)$sections['Management']=$tools;
     $current=basename($_SERVER['SCRIPT_NAME'],'.php');
 ?>
 <header class="mobile-bar"><button class="menu" type="button" aria-label="Open navigation" aria-controls="drawer" aria-expanded="false"><?=icon('menu')?></button><a class="brand" href="dashboard.php"><?=$logo?></a></header>
