@@ -18,11 +18,29 @@ for (const input of document.querySelectorAll('input[required][type=text], texta
     input.addEventListener('input', () => input.setCustomValidity(input.value.trim() ? '' : 'Enter a value.'));
 }
 
-const menu = document.querySelector('.menu');
-menu?.addEventListener('click', () => {
-    const open = document.querySelector('nav').classList.toggle('open');
-    menu.setAttribute('aria-expanded', String(open));
-});
+const drawer = document.querySelector('#drawer');
+if (drawer) {
+    const toggle = document.querySelector('.menu');
+    const side = document.querySelector('.sidebar');
+    const compact = matchMedia('(max-width: 930px)');
+    function positionMenu() {
+        drawer.close();
+        if (compact.matches) drawer.append(side);
+        else drawer.after(side);
+    }
+    positionMenu();
+    compact.addEventListener('change', positionMenu);
+    toggle.addEventListener('click', () => {
+        drawer.showModal();
+        toggle.setAttribute('aria-expanded', 'true');
+    });
+    drawer.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'));
+    drawer.addEventListener('click', e => {
+        if (e.target === drawer || e.target.closest('.close-menu, a')) drawer.close();
+    });
+    window.addEventListener('pageshow', () => drawer.close());
+}
+document.querySelector('#print-report')?.addEventListener('click', () => window.print());
 const clock = document.querySelector('#pkt');
 if (clock) {
     const localTime = new Intl.DateTimeFormat('en-US', {

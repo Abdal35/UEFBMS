@@ -76,3 +76,9 @@ OpenAI Codex produced this implementation, revised schema, local branches, docum
 The supplied university crest is stored at assets/logo.png. Replace that file to change the logo. The header and browser icon automatically use assets/logo.png on reload. A 256 × 256 image or larger with good contrast against royal blue works best. Remove logo.png to restore the supplied book crest. No PHP edits are required.
 
 The interface uses white pages, a royal blue navigation bar, gold highlights, local DM Sans and Libre Baskerville fonts, and a campus illustration created with OpenAI image generation. Font licenses are in assets/fonts/. CSS respects the device's reduced-motion preference. The mobile navigation opens from the menu button. Use the eye icon inside the password field to show or hide the password.
+
+## Workspace and reports
+
+The fixed blue sidebar links to individual PHP pages and shows the signed-in role's actions. At 930px and below, use the menu button to open the side drawer. Close it with Escape, the close button or a navigation link.
+
+Reports applies the same filters to every section and uses event dates. Students and Faculty see their own bookings. Staff see campus records. The ring counts each request once. Pending reviews are split into submitted, under review and awaiting facility approval. Tables group matching requests by facility and department. Booked hours sum approved event durations, and expected attendance sums the estimates for those events. Upcoming lists future approved starts in Pakistan time. Use Print report to print or save a PDF using your browser.

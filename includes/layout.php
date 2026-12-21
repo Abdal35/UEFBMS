@@ -3,6 +3,7 @@ $mark=is_file(__DIR__.'/../assets/logo.png')?'assets/logo.png':'assets/mark.svg'
 $logo='<img class="crest" src="'.$mark.'" alt="The Islamia University of Bahawalpur">UEFBMS';
 function icon($name){
     $paths=[
+        'request-form'=>'M12 4v16M4 12h16',
         'calendar'=>'M4 5h16v16H4z M4 10h16M8 3v4M16 3v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',
         'clock'=>'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
         'role'=>'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
@@ -30,20 +31,37 @@ function page_start($title){
     $u=current_user();
     ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="<?=$mark?>"><title><?=h($title)?> | UEFBMS</title><link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="assets/style.css?v=crest3"><script defer src="assets/app.js?v=crest3"></script></head><body>
+<link rel="icon" href="<?=$mark?>"><title><?=h($title)?> | UEFBMS</title><link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="assets/style.css?v=side2"><script defer src="assets/app.js?v=side2"></script></head><body class="<?=$u?'workspace':'visitor'?>">
 <?php if($u):
-    $nav=['dashboard'=>'Dashboard','availability'=>'Availability','calendar'=>'Calendar','reports'=>'Reports'];
-    $nav+=match($u['role']){
+    $sections=['Workspace'=>['dashboard'=>'Dashboard','availability'=>'Availability','calendar'=>'Calendar']];
+    if(owner_role())$sections['Workspace']['request-form']='New request';
+    $tools=match($u['role']){
         'Coordinator'=>['coordinator-queue'=>'Review queue'],
         'Facility Manager'=>['manager-queue'=>'Facility queue'],
         'Admin'=>['admin-facilities'=>'Facilities','admin-users'=>'Users'],
         default=>[]
-    };?>
-<header><div class="container top"><a class="brand" href="dashboard.php"><?=$logo?></a><button class="menu" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false"><?=icon('menu')?></button><nav id="navigation">
-<?php foreach($nav as $key=>$label):?><a class="<?=basename($_SERVER['SCRIPT_NAME'])===$key.'.php'?'current':''?>" href="<?=$key?>.php"><?=icon($key)?><?=$label?></a><?php endforeach;?>
-</nav><form action="actions/logout.php" method="post"><?php csrf_field();?><button class="logout"><?=icon('exit')?> Sign out</button></form></div></header>
-<main class="container py-4 py-md-5"><div class="heading"><div><div class="eyebrow"><?=h($u['role'].' / '.$u['full_name'])?></div><h1><?=h($title)?></h1></div>
-<?php if(owner_role() && basename($_SERVER['SCRIPT_NAME'])!=='request-form.php'):?><a href="request-form.php" class="btn btn-primary">＋ New request</a><?php endif;?></div>
+    };
+    $sections['Management']=$tools+['reports'=>'Reports'];
+    $current=basename($_SERVER['SCRIPT_NAME'],'.php');
+?>
+<header class="mobile-bar"><button class="menu" type="button" aria-label="Open navigation" aria-controls="drawer" aria-expanded="false"><?=icon('menu')?></button><a class="brand" href="dashboard.php"><?=$logo?></a></header>
+<dialog id="drawer" aria-label="Navigation"></dialog>
+<aside class="sidebar">
+<div class="side-head"><a class="brand" href="dashboard.php"><?=$logo?></a><button class="close-menu" aria-label="Close navigation" type="button">×</button></div>
+<nav id="navigation" aria-label="Main navigation">
+<?php foreach($sections as $group=>$links):?>
+<div class="section-name"><?=$group?></div>
+<?php foreach($links as $key=>$label):?>
+<a <?=$current===$key?'class="current" aria-current="page"':''?> href="<?=$key?>.php"><?=icon($key)?><?=$label?></a>
+<?php endforeach;endforeach;?>
+</nav>
+<div class="side-user">
+<div class="identity"><?=icon('role')?><div><strong><?=h($u['full_name'])?></strong><small><?=h($u['role'])?></small></div></div>
+<form action="actions/logout.php" method="post"><?php csrf_field();?><button class="logout"><?=icon('exit')?> Sign out</button></form>
+</div></aside>
+<main class="container py-4 py-md-5"><div class="heading"><div><div class="eyebrow"><?=h($u['role'])?> portal</div><h1><?=h($title)?></h1></div>
+<?php if($current==='reports'):?><button type="button" id="print-report" class="btn btn-primary">Print report</button>
+<?php elseif(owner_role() && $current!=='request-form'):?><a href="request-form.php" class="btn btn-primary">＋ New request</a><?php endif;?></div>
 <?php else:?>
 <header class="login-bar"><div class="container top">
 <div class="brand"><?=$logo?></div>
