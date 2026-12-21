@@ -2,7 +2,7 @@
 require_role(ROLES);
 page_start('Calendar');
 $filters=list_filters();
-$month=input('month',$_GET)?:substr($filters['date']?:$filters['from'],0,7);
+$month=substr($filters['date']?:$filters['from'],0,7)?:input('month',$_GET);
 if(!preg_match('/^[1-9]\d{3}-(0[1-9]|1[012])$/D',$month))$month=date('Y-m');
 $first=strtotime($month.'-01');
 $rows=[];$days=[];
@@ -11,7 +11,7 @@ foreach(get_bookings($filters) as $b){
     $days[(int)substr($b['event_date'],8)][]=$b;
     $rows[]=$b;
 }
-$url=fn($offset)=>h('?'.http_build_query($filters+['month'=>date('Y-m',strtotime($offset,$first))]));
+$url=fn($offset)=>h('?'.http_build_query(array_diff_key($filters,['date'=>1,'from'=>1,'to'=>1])+['month'=>date('Y-m',strtotime($offset,$first))]));
 filters(['Pending','Submitted','Under Review','Awaiting Facility Approval','Approved']);
 ?>
 <div class="heading"><a href="<?=$url('-1 month')?>">← Prev</a><h2><?=date('F Y',$first)?></h2><a href="<?=$url('+1 month')?>">Next →</a></div>

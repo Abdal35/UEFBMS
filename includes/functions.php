@@ -102,9 +102,10 @@ function required_fields($keys){
     return $data;
 }
 function get_status_counts(){
-    $counts=array_fill_keys([...LABELS,'Upcoming'],0);
+    $counts=array_fill_keys(['Pending',...LABELS,'Upcoming'],0);
     foreach(get_bookings() as $b){
         $counts[$b['status_label']]++;
+        if($b['final_status']==='Pending')$counts['Pending']++;
         if(upcoming($b))$counts['Upcoming']++;
     }
     return $counts;

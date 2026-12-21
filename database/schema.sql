@@ -17,25 +17,31 @@ CREATE TABLE facilities(
 CREATE TABLE events(
  event_id INT PRIMARY KEY AUTO_INCREMENT, request_code VARCHAR(32) UNIQUE,
  title VARCHAR(150) NOT NULL, description TEXT NOT NULL, category VARCHAR(150) NOT NULL,
- department VARCHAR(150) NOT NULL, organizer_id INT NOT NULL REFERENCES users(user_id),
+ department VARCHAR(150) NOT NULL, organizer_id INT NOT NULL,
  event_date DATE NOT NULL, start_time TIME NOT NULL, end_time TIME NOT NULL,
  expected_attendance INT NOT NULL CHECK(expected_attendance>0),
  contact_name VARCHAR(150) NOT NULL, contact_phone VARCHAR(30) NOT NULL, contact_email VARCHAR(180) NOT NULL,
- created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, CHECK(start_time<end_time), INDEX(event_date,start_time)
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, CHECK(start_time<end_time), INDEX(event_date,start_time),
+ FOREIGN KEY (organizer_id) REFERENCES users(user_id)
 ) ENGINE=InnoDB;
 CREATE TABLE bookings(
- booking_id INT PRIMARY KEY AUTO_INCREMENT, event_id INT NOT NULL UNIQUE REFERENCES events(event_id),
- requester_id INT NOT NULL REFERENCES users(user_id), facility_id INT NOT NULL REFERENCES facilities(facility_id),
+ booking_id INT PRIMARY KEY AUTO_INCREMENT, event_id INT NOT NULL UNIQUE,
+ requester_id INT NOT NULL, facility_id INT NOT NULL,
  coordinator_status ENUM('Pending','Under Review','Approved','Rejected') DEFAULT 'Pending' NOT NULL,
  facility_status ENUM('Pending','Approved','Rejected') DEFAULT 'Pending' NOT NULL,
  final_status ENUM('Pending','Approved','Rejected','Cancelled') DEFAULT 'Pending' NOT NULL,
- revision INT NOT NULL DEFAULT 1, INDEX(facility_id,final_status)
+ revision INT NOT NULL DEFAULT 1, INDEX(facility_id,final_status),
+ FOREIGN KEY (event_id) REFERENCES events(event_id),
+ FOREIGN KEY (requester_id) REFERENCES users(user_id),
+ FOREIGN KEY (facility_id) REFERENCES facilities(facility_id)
 ) ENGINE=InnoDB;
 CREATE TABLE approval_history(
- history_id INT PRIMARY KEY AUTO_INCREMENT, booking_id INT NOT NULL REFERENCES bookings(booking_id),
- actor_id INT NOT NULL REFERENCES users(user_id), action VARCHAR(50) NOT NULL,
+ history_id INT PRIMARY KEY AUTO_INCREMENT, booking_id INT NOT NULL,
+ actor_id INT NOT NULL, action VARCHAR(50) NOT NULL,
  old_status VARCHAR(50), new_status VARCHAR(50) NOT NULL, note TEXT NOT NULL,
- action_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+ action_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (booking_id) REFERENCES bookings(booking_id),
+ FOREIGN KEY (actor_id) REFERENCES users(user_id)
 ) ENGINE=InnoDB;
 CREATE VIEW vw_booking_details AS
  SELECT b.*,e.request_code,e.title,e.description,e.category,e.department,e.event_date,e.start_time,e.end_time,

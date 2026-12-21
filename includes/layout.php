@@ -8,7 +8,7 @@ function page_start($title){
     $u=current_user();
     ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?=h($title)?> | UEFBMS</title><link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="assets/style.css?v=5"><script defer src="assets/app.js?v=5"></script></head><body>
+<link rel="icon" href="assets/mark.svg"><title><?=h($title)?> | UEFBMS</title><link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="assets/style.css?v=5"><script defer src="assets/app.js?v=5"></script></head><body>
 <?php if($u):
     $nav=['dashboard'=>'Dashboard','availability'=>'Availability','calendar'=>'Calendar','reports'=>'Reports'];
     $nav+=match($u['role']){
@@ -49,7 +49,7 @@ function field($key,$label,$type='text',$default='',$choices=[],$required=true,$
     else{
         $attrs.=match($type){
             'number'=>' min="1" step="1"','date'=>' min="'.date('Y-m-d').'"',
-            'tel'=>' maxlength="30" pattern="[+0-9 ()\\-]{7,30}" title="Enter a phone number"',
+            'tel'=>' maxlength="30" pattern="[+0-9 \(\)\\-]{7,30}" title="Enter a phone number"',
             'password'=>' maxlength="72"','email'=>' maxlength="180"',default=>' maxlength="150"'};
         echo '<input class="form-control" type="'.$type.'"'.$attrs.' value="'.h($v).'">';
     }
@@ -78,6 +78,7 @@ function stats(){
 function filters($statuses=LABELS){
     $options=['facility_id'=>['Facility',array_column(get_facilities(false),'name','facility_id')],'status'=>['Status',array_combine($statuses,$statuses)]];
     echo '<form class="panel filters mb-4">';
+    if(basename($_SERVER['SCRIPT_NAME'])==='calendar.php')echo '<input type="hidden" name="month" value="'.h($GLOBALS['month']).'">';
     foreach(['title','date','from','to','department'] as $key)
         echo '<label>'.ucfirst($key).'<input class="form-control" type="'.(in_array($key,['title','department'])?'text':'date').'" name="'.$key.'" value="'.h(input($key,$_GET)).'"></label>';
     foreach($options as $key=>[$title,$list]){

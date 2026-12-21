@@ -40,7 +40,7 @@ function flash($message=null){
     return $msg;
 }
 function invalid($message,$field='general'){
-    $_SESSION["fields"][$field]=$message;
+    $_SESSION['fields']=[$field=>$message];
     throw new DomainException($message);
 }
 function action($back,$callback){
