@@ -93,3 +93,4 @@ nav{gap:4px}
 nav a{padding:8px}
 @media(max-width:1199px){nav{order:3;width:100%;justify-content:flex-start}}
 @media(max-width:600px){.intro{margin-top:20px}.art{background-size:45%}.art .eyebrow{display:block;width:68%}.login{min-height:0}}
+.month small.gold{background:#fff1d4;color:#885400}

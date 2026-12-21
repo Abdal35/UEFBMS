@@ -90,3 +90,43 @@ function filters($statuses=LABELS){
 function booking_inputs($b){
     echo '<input type="hidden" name="booking_id" value="'.(int)$b['booking_id'].'"><input type="hidden" name="revision" value="'.(int)$b['revision'].'">';
 }
+function admin_list($users){
+    global $old;
+    $kind=$users?'user':'facility';
+    $key=$kind.'_id';
+    $id=(int)input('id',$_GET);
+    $all=array_column($users?get_users():get_facilities(false),null,$key);
+    allowed(!$id||isset($all[$id]));
+    page_start($users?'Users':'Facilities');
+    if($id||isset($_GET['new'])){
+        $r=$all[$id]??[];
+        ?>
+        <form class="panel narrow" method="post" action="actions/save-<?=$kind?>.php">
+        <h2 class="mb-3"><?=$id?'Edit':'Add'?> <?=$kind?></h2><div class="row g-3">
+        <?php csrf_field();?>
+        <input type="hidden" name="<?=$key?>" value="<?=$id?>">
+        <?php if($users){
+            field('full_name','Full name','text',$r['full_name']??'');
+            field('email','Email','email',$r['email']??'');
+            field('role','Role','select',$r['role']??'',array_combine(ROLES,ROLES));
+            field('department','Department','text',$r['department']??'');
+            field('password',$id?'New password (leave blank to keep)':'Password (8–72 bytes)','password','',[],!$id,12);
+        }else{
+            field('name','Name','text',$r['name']??'');
+            field('location','Location','text',$r['location']??'');
+            field('capacity','Capacity','number',$r['capacity']??'');
+        }?>
+        <div><input type="hidden" name="active" value="0"><label><input type="checkbox" name="active" value="1" <?=($old['active']??$r['active']??1)?'checked':''?>> Active</label></div>
+        <div><button class="btn btn-primary">Save <?=$kind?></button> <a href="?">Back</a></div></div></form>
+    <?php }else{?>
+        <a class="btn btn-primary mb-4" href="?new=1">＋ Add <?=$kind?></a><div class="row g-3">
+        <?php foreach($all as $r):?>
+        <div class="col-md-6 col-lg-4"><section class="panel h-100">
+        <div class="heading"><small><?=h($r[$users?'role':'category'])?></small><?=badge($r['active']?'Active':'Inactive')?></div>
+        <h2><?=h($r[$users?'full_name':'name'])?></h2>
+        <p><?=h($users?$r['email'].' · '.$r['department']:$r['location'].' · '.$r['capacity'].' people')?></p>
+        <a href="?id=<?=$r[$key]?>">Edit <?=$kind?> →</a></section></div>
+        <?php endforeach;?></div>
+    <?php }
+    page_end();
+}
