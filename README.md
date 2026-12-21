@@ -70,3 +70,9 @@ These are planned responsibilities. This practice build was generated and tested
 ## AI-use declaration
 
 OpenAI Codex produced this implementation, revised schema, local branches, documentation and automated checks using the supplied task sheet and earlier CampusBook project. The sheet mentions Claude for planning and schema changes and Cursor for coding. Their use by the team has not been independently verified. Neither was used by Codex in this build. Bootstrap 5.3.3 is bundled under the MIT license in assets/Bootstrap-License.txt. This is a practice reference, subject to the original competition restrictions on pre-built submissions.
+
+## Custom campus identity
+
+Place a square transparent PNG named logo.png in assets/ alongside mark.svg. The header and browser icon automatically use assets/logo.png on reload. A 256 × 256 image or larger with good contrast against navy works best. Remove logo.png to restore the supplied book crest. No PHP edits are required.
+
+The interface uses white pages, a navy navigation bar, gold highlights, local DM Sans and Libre Baskerville fonts, and a campus illustration created with OpenAI image generation. Font licenses are in assets/fonts/. CSS respects the device's reduced-motion preference. The mobile navigation opens from the menu button. Use the eye icon inside the password field to show or hide the password.

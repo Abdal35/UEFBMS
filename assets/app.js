@@ -21,3 +21,21 @@ if (start && end) {
 for (const input of document.querySelectorAll('input[required][type=text], textarea[required]')) {
     input.addEventListener('input', () => input.setCustomValidity(input.value.trim() ? '' : 'Enter a value.'));
 }
+
+const menu = document.querySelector('.menu');
+menu?.addEventListener('click', () => {
+    const open = document.querySelector('nav').classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+});
+const clock = document.querySelector('#pkt');
+if (clock) {
+    const localTime = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit'
+    });
+    const refresh = () => clock.textContent = localTime.format(new Date()) + ' PKT';
+    refresh();
+    setInterval(refresh, 15000);
+}
+document.querySelector('#show-password')?.addEventListener('change', e => {
+    e.target.parentElement.title = e.target.checked ? 'Hide password' : 'Show password';
+});

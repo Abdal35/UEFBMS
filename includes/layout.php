@@ -1,14 +1,36 @@
 <?php
-$logo='<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#9de8cc"/><path d="M6 15L18 8L30 15H6ZM8 27H28M11 18V24M18 18V24M25 18V24" stroke="#123936" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> UEFBMS';
+$mark=is_file(__DIR__.'/../assets/logo.png')?'assets/logo.png':'assets/mark.svg';
+$logo='<img class="crest" src="'.$mark.'" alt="">UEFBMS';
+function icon($name){
+    $paths=[
+        'calendar'=>'M4 5h16v16H4z M4 10h16M8 3v4M16 3v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',
+        'clock'=>'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
+        'role'=>'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
+        'mail'=>'M3 5h18v14H3zM3 6l9 7 9-7',
+        'lock'=>'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3',
+        'eye'=>'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+        'arrow'=>'M3 12h17m-6-6 6 6-6 6',
+        'dashboard'=>'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+        'availability'=>'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+        'reports'=>'M4 20V4m0 16h17M9 16v-5m5 5V6m5 10V9',
+        'admin-facilities'=>'M2 9l10-6 10 6H2ZM6 12v6m6-6v6m6-6v6M3 21h18',
+        'admin-users'=>'M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 20q0-6 6-6t6 6m2-15q6 3 0 7m1 3q5 0 5 5',
+        'check'=>'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7 12l3 3 7-7',
+        'exit'=>'M10 4H4v16h6M9 12h12m-4-4 4 4-4 4',
+        'menu'=>'M3 6h18M3 12h18M3 18h18',
+        'queue'=>'M4 4h16v17H4zM8 9h8m-8 4h8m-8 4h5'
+    ];
+    return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'.($paths[$name]??$paths['queue']).'"/></svg>';
+}
 function page_start($title){
-    global $logo,$old;
+    global $logo,$old,$mark;
     $old=$_SESSION['old']??[];
     $error=$_SESSION['error']??'';
     unset($_SESSION['old'],$_SESSION['error']);
     $u=current_user();
     ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="assets/mark.svg"><title><?=h($title)?> | UEFBMS</title><link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="assets/style.css?v=5"><script defer src="assets/app.js?v=5"></script></head><body>
+<link rel="icon" href="<?=$mark?>"><title><?=h($title)?> | UEFBMS</title><link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="assets/style.css?v=navy1"><script defer src="assets/app.js?v=navy1"></script></head><body>
 <?php if($u):
     $nav=['dashboard'=>'Dashboard','availability'=>'Availability','calendar'=>'Calendar','reports'=>'Reports'];
     $nav+=match($u['role']){
@@ -17,14 +39,26 @@ function page_start($title){
         'Admin'=>['admin-facilities'=>'Facilities','admin-users'=>'Users'],
         default=>[]
     };?>
-<header><div class="container top"><a class="brand" href="dashboard.php"><?=$logo?></a><nav>
-<?php foreach($nav as $key=>$label):?><a class="<?=basename($_SERVER['SCRIPT_NAME'])===$key.'.php'?'current':''?>" href="<?=$key?>.php"><?=$label?></a><?php endforeach;?>
-</nav><form action="actions/logout.php" method="post"><?php csrf_field();?><button class="logout">Sign out ↗</button></form></div></header>
+<header><div class="container top"><a class="brand" href="dashboard.php"><?=$logo?></a><button class="menu" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false"><?=icon('menu')?></button><nav id="navigation">
+<?php foreach($nav as $key=>$label):?><a class="<?=basename($_SERVER['SCRIPT_NAME'])===$key.'.php'?'current':''?>" href="<?=$key?>.php"><?=icon($key)?><?=$label?></a><?php endforeach;?>
+</nav><form action="actions/logout.php" method="post"><?php csrf_field();?><button class="logout"><?=icon('exit')?> Sign out</button></form></div></header>
 <main class="container py-4 py-md-5"><div class="heading"><div><div class="eyebrow"><?=h($u['role'].' / '.$u['full_name'])?></div><h1><?=h($title)?></h1></div>
 <?php if(owner_role() && basename($_SERVER['SCRIPT_NAME'])!=='request-form.php'):?><a href="request-form.php" class="btn btn-primary">＋ New request</a><?php endif;?></div>
 <?php else:?>
-<main class="login"><section class="art"><div class="brand"><?=$logo?></div><div class="intro"><span class="eyebrow">UNIVERSITY EVENT &amp; FACILITY BOOKING SYSTEM</span><h1>Campus events<br>and facilities<span>.</span></h1></div></section>
-<section class="entry"><div class="entry-inner"><h1>Welcome back</h1><p>Sign in to manage campus bookings.</p>
+<header class="login-bar"><div class="container top">
+<div class="brand"><?=$logo?></div>
+<div class="today"><?=icon('calendar')?> <span><?=date('l, j F Y')?></span><i></i><?=icon('clock')?> <time id="pkt"><?=date('g:i A')?> PKT</time></div>
+</div></header>
+<main class="login container">
+<section class="art">
+<div class="intro"><div class="eyebrow">Campus portal</div>
+<h1>University Event &amp;<br>Facility Booking</h1>
+<p>Find available spaces, book facilities and track your event requests.</p></div>
+<div class="scene"><img src="assets/campus.png" alt="" fetchpriority="high"></div>
+</section>
+<section class="entry"><div class="entry-inner">
+<div class="ornament" aria-hidden="true">✦</div>
+<h2>Welcome back</h2><p>Sign in to your university account.</p>
 <?php endif;
     if($error)echo '<div role="alert" class="alert alert-danger">'.h($error).'</div>';
     if($msg=flash())echo '<div class="alert alert-success">'.h($msg).'</div>';
@@ -32,7 +66,7 @@ function page_start($title){
 function page_end(){
     unset($_SESSION["fields"]);
     if(!current_user())echo '</div></section>';
-    echo '</main><footer class="text-center small py-3">UEFBMS · All times in Pakistan Standard Time (UTC+5)</footer></body></html>';
+    echo '</main><footer><div class="container"><span>UEFBMS &nbsp; · &nbsp; University Event &amp; Facility Booking System</span><span>Pakistan Standard Time (UTC+5)</span></div></footer></body></html>';
 }
 function field($key,$label,$type='text',$default='',$choices=[],$required=true,$width=6){
     global $old;
@@ -72,7 +106,7 @@ function cards($rows){
 }
 function stats(){
     echo '<div class="stats">';
-    foreach(get_status_counts() as $label=>$count)echo '<div><span>'.h($label).'</span><b>'.(int)$count.'</b></div>';
+    foreach(get_status_counts() as $label=>$count)echo '<div>'.icon(match($label){'Approved'=>'check','Upcoming'=>'calendar','Pending','Awaiting Facility Approval'=>'clock','Under Review'=>'availability','Submitted'=>'arrow','Rejected','Cancelled'=>'exit',default=>'queue'}).'<span>'.h($label).'</span><b>'.(int)$count.'</b></div>';
     echo '</div>';
 }
 function filters($statuses=LABELS){
