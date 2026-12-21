@@ -1,6 +1,6 @@
 <?php
 $mark=is_file(__DIR__.'/../assets/logo.png')?'assets/logo.png':'assets/mark.svg';
-$logo='<img class="crest" src="'.$mark.'" alt="">UEFBMS';
+$logo='<img class="crest" src="'.$mark.'" alt="The Islamia University of Bahawalpur">UEFBMS';
 function icon($name){
     $paths=[
         'calendar'=>'M4 5h16v16H4z M4 10h16M8 3v4M16 3v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',
@@ -30,7 +30,7 @@ function page_start($title){
     $u=current_user();
     ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="<?=$mark?>"><title><?=h($title)?> | UEFBMS</title><link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="assets/style.css?v=navy1"><script defer src="assets/app.js?v=navy1"></script></head><body>
+<link rel="icon" href="<?=$mark?>"><title><?=h($title)?> | UEFBMS</title><link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="assets/style.css?v=crest3"><script defer src="assets/app.js?v=crest3"></script></head><body>
 <?php if($u):
     $nav=['dashboard'=>'Dashboard','availability'=>'Availability','calendar'=>'Calendar','reports'=>'Reports'];
     $nav+=match($u['role']){

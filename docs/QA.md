@@ -24,3 +24,7 @@ PASS 9-11 vs 10-12
 PASS 9-11 vs 11-12
 PASS 13-15 vs 12-14
 PASS 9-10 vs 10-11
+
+## Login and branding update
+
+All five roles passed manual sign-in. Verified blank fields on failed login, password masking and visibility, no seeded credentials in login HTML or JavaScript, and HTTP 403 for README, SQL and internal files. The supplied crest loaded on desktop and mobile.

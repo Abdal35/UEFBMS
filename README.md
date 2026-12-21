@@ -11,7 +11,7 @@ University Event & Facility Booking Management System • independent practice e
 
    For a nondefault port add -P 3307 or the actual port. Add -p if your database account has a password. You can also import database/schema.sql from phpMyAdmin. Start with an empty database. To restore the clean MariaDB dump instead, import database/export.sql alone. Both files contain the same starting data. Back up existing work before resetting a database.
 4. Check config/db.php. Defaults are 127.0.0.1, port 3306, root and an empty password. Set DB_PORT, DB_USER and DB_PASSWORD in the Apache environment or change the local defaults. UE_DB overrides the database name for isolated tests. Restart Apache after changing environment settings. PHP uses Asia/Karachi and the database session uses +05:00.
-5. Open http://localhost/uefbms/ and sign in by email. No package manager, framework or internet access is required. For a private practice preview only, the environment variable UE_DEMO=1 enables the role autofill picker. Show password works in both modes. Keep demo credentials on a private system and change them before using real data.
+5. Open http://localhost/uefbms/ and sign in by email. No package manager, framework or internet access is required. Enter your email and password manually. The server determines the role after authentication. The eye control toggles password visibility. Keep Apache access restrictions enabled so the README and database files stay private. Keep demo credentials on a private system and change them before using real data.
 
 ## Demo logins
 
@@ -73,6 +73,6 @@ OpenAI Codex produced this implementation, revised schema, local branches, docum
 
 ## Custom campus identity
 
-Place a square transparent PNG named logo.png in assets/ alongside mark.svg. The header and browser icon automatically use assets/logo.png on reload. A 256 × 256 image or larger with good contrast against navy works best. Remove logo.png to restore the supplied book crest. No PHP edits are required.
+The supplied university crest is stored at assets/logo.png. Replace that file to change the logo. The header and browser icon automatically use assets/logo.png on reload. A 256 × 256 image or larger with good contrast against royal blue works best. Remove logo.png to restore the supplied book crest. No PHP edits are required.
 
-The interface uses white pages, a navy navigation bar, gold highlights, local DM Sans and Libre Baskerville fonts, and a campus illustration created with OpenAI image generation. Font licenses are in assets/fonts/. CSS respects the device's reduced-motion preference. The mobile navigation opens from the menu button. Use the eye icon inside the password field to show or hide the password.
+The interface uses white pages, a royal blue navigation bar, gold highlights, local DM Sans and Libre Baskerville fonts, and a campus illustration created with OpenAI image generation. Font licenses are in assets/fonts/. CSS respects the device's reduced-motion preference. The mobile navigation opens from the menu button. Use the eye icon inside the password field to show or hide the password.
